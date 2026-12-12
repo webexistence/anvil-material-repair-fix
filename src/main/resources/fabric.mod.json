@@ -3,13 +3,13 @@
 	"id": "anvil-material-repair-fix",
 	"version": "${version}",
 	"name": "Anvil Material Repair Fix",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Reasonably rebalances the material required for repairing gear with anvils.",
 	"authors": [
-		"Me!"
+		"DMTR"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/project/anvil-material-repair-fix",
+		"sources": "https://github.com/webexistence/anvil-material-repair-fix"
 	},
 	"license": "MIT",
 	"icon": "assets/anvil-material-repair-fix/icon.png",
