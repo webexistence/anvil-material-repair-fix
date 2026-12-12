@@ -1,38 +1,38 @@
 {
-	"schemaVersion": 1,
-	"id": "anvil-material-repair-fix",
-	"version": "${version}",
-	"name": "Anvil Material Repair Fix",
-	"description": "Reasonably rebalances the material required for repairing gear with anvils.",
-	"authors": [
-		"DMTR"
-	],
-	"contact": {
-		"homepage": "https://modrinth.com/project/anvil-material-repair-fix",
-		"sources": "https://github.com/webexistence/anvil-material-repair-fix"
-	},
-	"license": "MIT",
-	"icon": "assets/anvil-material-repair-fix/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"io.github.webexistence.anvilmaterialrepairfix.AnvilMaterialRepairFix"
-		],
-		"client": [
-			"io.github.webexistence.anvilmaterialrepairfix.client.AnvilMaterialRepairFixClient"
-		]
-	},
-	"mixins": [
-		"anvil-material-repair-fix.mixins.json",
-		{
-			"config": "anvil-material-repair-fix.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.2",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+    "schemaVersion": 1,
+    "id": "anvil-material-repair-fix",
+    "version": "${version}",
+    "name": "Anvil Material Repair Fix",
+    "description": "Reasonably rebalances the material required for repairing gear with anvils.",
+    "authors": [
+        "DMTR"
+    ],
+    "contact": {
+        "homepage": "https://modrinth.com/project/anvil-material-repair-fix",
+        "sources": "https://github.com/webexistence/anvil-material-repair-fix"
+    },
+    "license": "MIT",
+    "icon": "assets/anvil-material-repair-fix/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "io.github.webexistence.anvilmaterialrepairfix.AnvilMaterialRepairFix"
+        ],
+        "client": [
+            "io.github.webexistence.anvilmaterialrepairfix.client.AnvilMaterialRepairFixClient"
+        ]
+    },
+    "mixins": [
+        "anvil-material-repair-fix.mixins.json",
+        {
+            "config": "anvil-material-repair-fix.client.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.2",
+        "java": ">=25",
+        "fabric-api": "*"
+    }
 }
