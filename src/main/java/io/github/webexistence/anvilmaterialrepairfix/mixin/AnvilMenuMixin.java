@@ -19,6 +19,7 @@ public abstract class AnvilMenuMixin {
 
 
     /**
+     * Sets the amount of material required to repair an item in the anvil.
      * @param originalMaterialCount Vanilla material repair count (4).
      * @param input Item in first anvil slot.
      * @param addition Item in second anvil slot.
@@ -29,7 +30,7 @@ public abstract class AnvilMenuMixin {
             method = "createResult()V",
             constant = @Constant(intValue = 4)
     )
-    private int createResult(
+    private int changeMaterialCount(
             int originalMaterialCount,
             @Local(name = "input") ItemStack input,
             @Local(name = "addition") ItemStack addition,
