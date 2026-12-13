@@ -54,6 +54,8 @@ public abstract class AnvilMenuMixin {
      * Cancels out the vanilla `price++` increase for each repair material (resides in the `repairAmount` loop).
      * `LocalIntRef` is used to set the variable. `@ModifyVariable` will not work here as it cannot target
      * a variable being set via unary operator (e.g., `++`).
+     * Currently, this hardcodes an XP price of 2 points, which effectively matches the vanilla cost when repairing via new gear item.
+     *   // TODO: Consider a greater rebalance that changes the cost calculation for both: repair via material; repair via new gear item.
      * @param ci CallbackInfo
      * @param price Original 'price' variable from source.
      */
@@ -63,7 +65,7 @@ public abstract class AnvilMenuMixin {
     )
     private void changeMaterialCountCost(CallbackInfo ci, @Local(name = "price") LocalIntRef price) {
         LOGGER.info("running changeMaterialCountCost()");
-        // TODO: this effectively hard-codes all raw material repair costs to only 1 point, while repairing using another actual gear piece has a base of 2 in practice. Need to rebalance this.
-        price.set(1);
+        // TODO: add constant to AnvilMaterialRepairFix.java to replace redundant instances of '4', in reference to the vanilla material repair amount.
+        price.set(2);
     }
 }
