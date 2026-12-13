@@ -1,6 +1,7 @@
 package io.github.webexistence.anvilmaterialrepairfix.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import io.github.webexistence.anvilmaterialrepairfix.AnvilMaterialRepairFix;
 import io.github.webexistence.anvilmaterialrepairfix.util.MaterialsHelper;
 import net.minecraft.world.inventory.AnvilMenu;
@@ -9,8 +10,11 @@ import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AnvilMenu.class)
 public abstract class AnvilMenuMixin {
@@ -46,5 +50,20 @@ public abstract class AnvilMenuMixin {
         return itemMaterialCount;
     }
 
-    //TODO: cases that require multiple items to repair currently costs more for each item. I plan to address this.
+    /**
+     * Cancels out the vanilla `price++` increase for each repair material (resides in the `repairAmount` loop).
+     * `LocalIntRef` is used to set the variable. `@ModifyVariable` will not work here as it cannot target
+     * a variable being set via unary operator (e.g., `++`).
+     * @param ci CallbackInfo
+     * @param price Original 'price' variable from source.
+     */
+    @Inject(
+            method = "createResult()V",
+            at = @At(value = "INVOKE", target = "java/lang/Math.min (II)I", ordinal = 1)
+    )
+    private void changeMaterialCountCost(CallbackInfo ci, @Local(name = "price") LocalIntRef price) {
+        LOGGER.info("running changeMaterialCountCost()");
+        // TODO: this effectively hard-codes all raw material repair costs to only 1 point, while repairing using another actual gear piece has a base of 2 in practice. Need to rebalance this.
+        price.set(1);
+    }
 }
