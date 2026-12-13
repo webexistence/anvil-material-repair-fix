@@ -21,7 +21,6 @@ public abstract class AnvilMenuMixin {
     @Unique
     private static final Logger LOGGER = AnvilMaterialRepairFix.LOGGER;
 
-
     /**
      * Sets the amount of material required to repair an item in the anvil.
      * @param originalMaterialCount Vanilla material repair count (4).
@@ -41,11 +40,9 @@ public abstract class AnvilMenuMixin {
             @Local(name = "result") ItemStack result
     ) {
         int itemMaterialCount = MaterialsHelper.ITEM_TO_MATERIAL_COUNT.getOrDefault(input.getItem(), originalMaterialCount);
-        LOGGER.info("Initial itemMaterialCount: {}", itemMaterialCount);
         if (addition.getItem().equals(Items.NETHERITE_INGOT)) {
             // special case: repairing netherite gear with netherite ingot costs only ONE material.
             itemMaterialCount = 1;
-            LOGGER.info("Overrode itemMaterialCount: {}", itemMaterialCount);
         }
         return itemMaterialCount;
     }
@@ -64,7 +61,7 @@ public abstract class AnvilMenuMixin {
             at = @At(value = "INVOKE", target = "java/lang/Math.min (II)I", ordinal = 1)
     )
     private void changeMaterialCountCost(CallbackInfo ci, @Local(name = "price") LocalIntRef price) {
-        LOGGER.info("running changeMaterialCountCost()");
+        LOGGER.debug("running changeMaterialCountCost()");
         // TODO: add constant to AnvilMaterialRepairFix.java to replace redundant instances of '4', in reference to the vanilla material repair amount.
         price.set(2);
     }
