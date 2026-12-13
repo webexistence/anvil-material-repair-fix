@@ -62,7 +62,6 @@ public abstract class AnvilMenuMixin {
     )
     private void changeMaterialCountCost(CallbackInfo ci, @Local(name = "price") LocalIntRef price) {
         LOGGER.debug("running changeMaterialCountCost()");
-        // TODO: add constant to AnvilMaterialRepairFix.java to replace redundant instances of '4', in reference to the vanilla material repair amount.
         price.set(2);
     }
 }
