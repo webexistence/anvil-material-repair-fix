@@ -3,7 +3,8 @@
     "package": "io.github.webexistence.anvilmaterialrepairfix.mixin",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
-        "ExampleMixin"
+        "AnvilMenuMixin",
+        "ItemStackMixin"
     ],
     "injectors": {
         "defaultRequire": 1
